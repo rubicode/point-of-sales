@@ -9,7 +9,7 @@ use serde::Deserialize;
 use crate::errors::AppError;
 use crate::middleware::auth::Claims;
 use crate::common::responses::ApiResponse;
-use crate::common::pagination::{PageQuery, PageResult};
+use crate::common::pagination::{deserialize_optional_i64, PageQuery, PageResult};
 use crate::common::validation::ValidateRequest;
 use crate::modules::products::dtos::{ProductRequest, ProductResponse};
 use crate::modules::products::services::ProductService;
@@ -18,8 +18,11 @@ use crate::modules::products::services::ProductService;
 pub struct ProductListQuery {
     pub category_id: Option<Uuid>,
     pub supplier_id: Option<Uuid>,
-    #[serde(flatten)]
-    pub pagination: PageQuery,
+    #[serde(default, deserialize_with = "deserialize_optional_i64")]
+    pub page: Option<i64>,
+    #[serde(default, deserialize_with = "deserialize_optional_i64")]
+    pub limit: Option<i64>,
+    pub search: Option<String>,
 }
 
 pub async fn list_handler(
@@ -27,7 +30,12 @@ pub async fn list_handler(
     claims: Claims,
     Query(query): Query<ProductListQuery>,
 ) -> Result<Json<ApiResponse<PageResult<ProductResponse>>>, AppError> {
-    let res = ProductService::list(&pool, claims.store_id, query.pagination, query.category_id, query.supplier_id).await?;
+    let pagination = PageQuery {
+        page: query.page,
+        limit: query.limit,
+        search: query.search,
+    };
+    let res = ProductService::list(&pool, claims.store_id, pagination, query.category_id, query.supplier_id).await?;
     Ok(Json(ApiResponse::new(res)))
 }
 

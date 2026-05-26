@@ -49,6 +49,21 @@ const routes = [
         path: 'inventory',
         name: 'inventory',
         component: () => import('../views/inventory/StockMovementView.vue')
+      },
+      {
+        path: 'cashier',
+        name: 'cashier',
+        component: () => import('../views/cashier/CashierView.vue')
+      },
+      {
+        path: 'expenses',
+        name: 'expenses',
+        component: () => import('../views/expenses/ExpenseListView.vue')
+      },
+      {
+        path: 'reports',
+        name: 'reports',
+        component: () => import('../views/reports/ReportDashboardView.vue')
       }
     ]
   },

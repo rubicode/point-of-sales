@@ -9,7 +9,7 @@ use serde::Deserialize;
 use crate::errors::AppError;
 use crate::middleware::auth::Claims;
 use crate::common::responses::ApiResponse;
-use crate::common::pagination::{PageQuery, PageResult};
+use crate::common::pagination::{deserialize_optional_i64, PageQuery, PageResult};
 use crate::common::validation::ValidateRequest;
 use crate::modules::inventory::dtos::{StockAdjustmentRequest, StockMovementResponse};
 use crate::modules::inventory::services::InventoryService;
@@ -17,8 +17,11 @@ use crate::modules::inventory::services::InventoryService;
 #[derive(Debug, Deserialize)]
 pub struct StockMovementListQuery {
     pub product_id: Option<Uuid>,
-    #[serde(flatten)]
-    pub pagination: PageQuery,
+    #[serde(default, deserialize_with = "deserialize_optional_i64")]
+    pub page: Option<i64>,
+    #[serde(default, deserialize_with = "deserialize_optional_i64")]
+    pub limit: Option<i64>,
+    pub search: Option<String>,
 }
 
 pub async fn list_handler(
@@ -26,7 +29,12 @@ pub async fn list_handler(
     claims: Claims,
     Query(query): Query<StockMovementListQuery>,
 ) -> Result<Json<ApiResponse<PageResult<StockMovementResponse>>>, AppError> {
-    let res = InventoryService::list(&pool, claims.store_id, query.pagination, query.product_id).await?;
+    let pagination = PageQuery {
+        page: query.page,
+        limit: query.limit,
+        search: query.search,
+    };
+    let res = InventoryService::list(&pool, claims.store_id, pagination, query.product_id).await?;
     Ok(Json(ApiResponse::new(res)))
 }
 

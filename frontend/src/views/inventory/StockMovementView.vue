@@ -40,7 +40,7 @@
             >
               <!-- Prepend SKU in selection list -->
               <template v-slot:item="{ props, item }">
-                <v-list-item v-bind="props" :subtitle="item.raw.sku"></v-list-item>
+                <v-list-item v-bind="props" :subtitle="item?.raw?.sku || '-'"></v-list-item>
               </template>
             </v-select>
           </v-col>
@@ -164,7 +164,7 @@
               class="mb-3"
             >
               <template v-slot:item="{ props, item }">
-                <v-list-item v-bind="props" :subtitle="'SKU: ' + item.raw.sku + ' | Current Stock: ' + item.raw.stock"></v-list-item>
+                <v-list-item v-bind="props" :subtitle="'SKU: ' + (item?.raw?.sku || '-') + ' | Current Stock: ' + (item?.raw?.stock ?? 0)"></v-list-item>
               </template>
             </v-select>
 
