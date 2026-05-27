@@ -404,18 +404,26 @@ const clearFilters = () => {
   fetchExpenses()
 }
 
+let closeTimeoutId = null
+
 // Dialog Actions
 const openCreateDialog = () => {
+  if (closeTimeoutId) {
+    clearTimeout(closeTimeoutId)
+    closeTimeoutId = null
+  }
   isEditMode.value = false
   editedItem.value = { ...defaultItem, expense_date: getTodayDateString() }
   dialog.value = true
 }
 
 const openEditDialog = async (item) => {
-  console.log("ITEM PASSED TO EDIT DIALOG:", JSON.stringify(item));
+  if (closeTimeoutId) {
+    clearTimeout(closeTimeoutId)
+    closeTimeoutId = null
+  }
   isEditMode.value = true
   const rawItem = item.raw || item
-  console.log("RAW ITEM:", JSON.stringify(rawItem));
   let formattedDate = rawItem.expense_date
   if (formattedDate && formattedDate.length >= 10) {
     formattedDate = formattedDate.substring(0, 10)
@@ -429,15 +437,20 @@ const openEditDialog = async (item) => {
 }
 
 const openDeleteConfirm = (item) => {
+  if (closeTimeoutId) {
+    clearTimeout(closeTimeoutId)
+    closeTimeoutId = null
+  }
   editedItem.value = { ...item.raw || item }
   deleteDialog.value = true
 }
 
 const closeDialog = () => {
   dialog.value = false
-  setTimeout(() => {
+  closeTimeoutId = setTimeout(() => {
     editedItem.value = { ...defaultItem }
     if (form.value) form.value.reset()
+    closeTimeoutId = null
   }, 300)
 }
 
