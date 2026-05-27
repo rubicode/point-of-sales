@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 test.describe('Expenses Management E2E', () => {
-  test('should record, edit, and delete an expense successfully', async ({ page }) => {
+    page.on('console', msg => console.log('BROWSER LOG:', msg.text()));
     await page.goto('/expenses');
     
     // 1. Record Expense
