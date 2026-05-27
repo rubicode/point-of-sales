@@ -425,6 +425,14 @@ import { useNotificationStore } from '../../stores/notification'
 import { useAuthStore } from '../../stores/auth'
 import reportService from '../../services/reportService'
 import saleService from '../../services/saleService'
+import {
+  formatCurrency,
+  formatCurrencyLabel,
+  formatReceiptCurrency,
+  formatDate,
+  formatDateTime,
+  getCategoryColor
+} from '../../utils/helpers'
 
 const notification = useNotificationStore()
 const authStore = useAuthStore()
@@ -591,69 +599,10 @@ const printReceipt = () => {
   printWindow.document.close()
 }
 
-// Helper color-coding
-const getCategoryColor = (cat) => {
-  switch (cat) {
-    case 'utility': return 'warning'
-    case 'rent': return 'info'
-    case 'salary': return 'success'
-    case 'other': return 'purple'
-    default: return 'grey'
-  }
-}
-
-// Formatters
-const formatCurrency = (val) => {
-  if (val === undefined || val === null) return 'Rp 0'
-  return new Intl.NumberFormat('id-ID', {
-    style: 'currency',
-    currency: 'IDR',
-    minimumFractionDigits: 0,
-  }).format(val)
-}
-
-const formatCurrencyLabel = (val) => {
-  if (val === undefined || val === null) return '0'
-  if (val >= 1000000) {
-    return `Rp ${(val / 1000000).toFixed(1)}M`
-  }
-  if (val >= 1000) {
-    return `Rp ${(val / 1000).toFixed(0)}K`
-  }
-  return `Rp ${val}`
-}
-
-const formatReceiptCurrency = (val) => {
-  if (val === undefined || val === null) return '0'
-  return new Intl.NumberFormat('id-ID', {
-    minimumFractionDigits: 0,
-  }).format(val)
-}
-
 const formatDateLabel = (dateString) => {
   if (!dateString) return ''
   const date = new Date(dateString)
   return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
-}
-
-const formatDate = (dateString) => {
-  if (!dateString) return '-'
-  return new Date(dateString).toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric',
-  })
-}
-
-const formatDateTime = (dateString) => {
-  if (!dateString) return '-'
-  return new Date(dateString).toLocaleString('en-US', {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-  })
 }
 
 onMounted(() => {

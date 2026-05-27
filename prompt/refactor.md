@@ -1,4 +1,4 @@
-Refactor this Rust module to:
+Refactor this Rust and Vue module to:
 - improve readability
 - improve maintainability
 - reduce duplication

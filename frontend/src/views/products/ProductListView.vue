@@ -402,6 +402,7 @@ import { useNotificationStore } from '../../stores/notification'
 import productService from '../../services/productService'
 import categoryService from '../../services/categoryService'
 import supplierService from '../../services/supplierService'
+import { formatCurrency } from '../../utils/helpers'
 
 const notification = useNotificationStore()
 
@@ -634,15 +635,7 @@ const handleDeleteConfirm = async () => {
   }
 }
 
-// Formatting helpers
-const formatCurrency = (val) => {
-  if (val === undefined || val === null) return 'Rp 0'
-  return new Intl.NumberFormat('id-ID', {
-    style: 'currency',
-    currency: 'IDR',
-    minimumFractionDigits: 0,
-  }).format(val)
-}
+
 
 onMounted(() => {
   loadDropdowns()

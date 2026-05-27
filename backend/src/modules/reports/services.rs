@@ -15,48 +15,40 @@ impl ReportsService {
         pool: &PgPool,
         store_id: Uuid,
     ) -> Result<DashboardReportResponse, AppError> {
-        // 1. Today's Sales Revenue and Transaction count
-        let today_sales_row: (Option<Decimal>, i64) = sqlx::query_as(
+        // Run all queries concurrently to optimize dashboard response times
+        let today_sales_fut = sqlx::query_as::<_, (Option<Decimal>, i64)>(
             "SELECT SUM(grand_total), COUNT(*) \
              FROM sales \
              WHERE store_id = $1 AND created_at >= CURRENT_DATE"
         )
         .bind(store_id)
-        .fetch_one(pool)
-        .await?;
+        .fetch_one(pool);
 
-        // 2. Month's Sales Revenue and Transaction count
-        let month_sales_row: (Option<Decimal>, i64) = sqlx::query_as(
+        let month_sales_fut = sqlx::query_as::<_, (Option<Decimal>, i64)>(
             "SELECT SUM(grand_total), COUNT(*) \
              FROM sales \
              WHERE store_id = $1 AND created_at >= DATE_TRUNC('month', CURRENT_DATE)"
         )
         .bind(store_id)
-        .fetch_one(pool)
-        .await?;
+        .fetch_one(pool);
 
-        // 3. Today's Operating Expenses
-        let today_expenses_row: (Option<Decimal>,) = sqlx::query_as(
+        let today_expenses_fut = sqlx::query_as::<_, (Option<Decimal>,)>(
             "SELECT SUM(amount) \
              FROM expenses \
              WHERE store_id = $1 AND expense_date = CURRENT_DATE"
         )
         .bind(store_id)
-        .fetch_one(pool)
-        .await?;
+        .fetch_one(pool);
 
-        // 4. Month's Operating Expenses
-        let month_expenses_row: (Option<Decimal>,) = sqlx::query_as(
+        let month_expenses_fut = sqlx::query_as::<_, (Option<Decimal>,)>(
             "SELECT SUM(amount) \
              FROM expenses \
              WHERE store_id = $1 AND expense_date >= DATE_TRUNC('month', CURRENT_DATE)"
         )
         .bind(store_id)
-        .fetch_one(pool)
-        .await?;
+        .fetch_one(pool);
 
-        // 5. Top 5 selling products this month
-        let top_products: Vec<TopProductDto> = sqlx::query_as(
+        let top_products_fut = sqlx::query_as::<_, TopProductDto>(
             "SELECT p.name, p.sku, COALESCE(SUM(si.quantity), 0) as qty, COALESCE(SUM(si.subtotal), 0) as revenue \
              FROM sale_items si \
              INNER JOIN products p ON si.product_id = p.id \
@@ -66,11 +58,9 @@ impl ReportsService {
              LIMIT 5"
         )
         .bind(store_id)
-        .fetch_all(pool)
-        .await?;
+        .fetch_all(pool);
 
-        // 6. Last 30 days daily sales summaries
-        let daily_sales: Vec<DailySalesDto> = sqlx::query_as(
+        let daily_sales_fut = sqlx::query_as::<_, DailySalesDto>(
             "SELECT TO_CHAR(created_at, 'YYYY-MM-DD') as date, SUM(grand_total) as total, COUNT(*) as count \
              FROM sales \
              WHERE store_id = $1 AND created_at >= CURRENT_DATE - INTERVAL '30 days' \
@@ -78,11 +68,9 @@ impl ReportsService {
              ORDER BY date ASC"
         )
         .bind(store_id)
-        .fetch_all(pool)
-        .await?;
+        .fetch_all(pool);
 
-        // 7. Month's expenses by category
-        let category_expenses: Vec<CategoryExpenseDto> = sqlx::query_as(
+        let category_expenses_fut = sqlx::query_as::<_, CategoryExpenseDto>(
             "SELECT category, SUM(amount) as total \
              FROM expenses \
              WHERE store_id = $1 AND expense_date >= DATE_TRUNC('month', CURRENT_DATE) \
@@ -90,8 +78,25 @@ impl ReportsService {
              ORDER BY total DESC"
         )
         .bind(store_id)
-        .fetch_all(pool)
-        .await?;
+        .fetch_all(pool);
+
+        let (
+            today_sales_row,
+            month_sales_row,
+            today_expenses_row,
+            month_expenses_row,
+            top_products,
+            daily_sales,
+            category_expenses,
+        ) = tokio::try_join!(
+            today_sales_fut,
+            month_sales_fut,
+            today_expenses_fut,
+            month_expenses_fut,
+            top_products_fut,
+            daily_sales_fut,
+            category_expenses_fut,
+        )?;
 
         Ok(DashboardReportResponse {
             today_sales: today_sales_row.0.unwrap_or(Decimal::ZERO),

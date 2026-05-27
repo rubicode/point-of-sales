@@ -232,6 +232,7 @@ import { ref, onMounted, computed } from 'vue'
 import { useNotificationStore } from '../../stores/notification'
 import inventoryService from '../../services/inventoryService'
 import productService from '../../services/productService'
+import { formatDateTime as formatDate } from '../../utils/helpers'
 
 const notification = useNotificationStore()
 
@@ -386,17 +387,7 @@ const handleSave = async () => {
   }
 }
 
-// Formatting helpers
-const formatDate = (dateString) => {
-  if (!dateString) return '-'
-  return new Date(dateString).toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-  })
-}
+
 
 onMounted(() => {
   loadProducts()

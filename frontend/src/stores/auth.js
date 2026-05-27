@@ -2,6 +2,8 @@ import { defineStore } from 'pinia'
 import axios from 'axios'
 import { useNotificationStore } from './notification'
 
+const apiBaseUrl = import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8080'
+
 export const useAuthStore = defineStore('auth', {
   state: () => ({
     user: JSON.parse(localStorage.getItem('user')) || null,
@@ -37,7 +39,7 @@ export const useAuthStore = defineStore('auth', {
       const notification = useNotificationStore()
       this.loading = true
       try {
-        const response = await axios.post('http://127.0.0.1:8080/api/auth/login', { email, password })
+        const response = await axios.post(`${apiBaseUrl}/api/auth/login`, { email, password })
         if (response.data.success) {
           const { access_token, refresh_token, user } = response.data.data
           this.setTokens(access_token, refresh_token)
@@ -57,7 +59,7 @@ export const useAuthStore = defineStore('auth', {
       const notification = useNotificationStore()
       this.loading = true
       try {
-        const response = await axios.post('http://127.0.0.1:8080/api/auth/register', {
+        const response = await axios.post(`${apiBaseUrl}/api/auth/register`, {
           store_name: storeName,
           name,
           email,
@@ -85,7 +87,7 @@ export const useAuthStore = defineStore('auth', {
     async refreshAccessToken() {
       if (!this.refreshToken) return false
       try {
-        const response = await axios.post('http://127.0.0.1:8080/api/auth/refresh', {
+        const response = await axios.post(`${apiBaseUrl}/api/auth/refresh`, {
           refresh_token: this.refreshToken
         })
         if (response.data.success) {

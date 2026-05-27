@@ -291,9 +291,14 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, nextTick } from 'vue'
 import { useNotificationStore } from '../../stores/notification'
 import expenseService from '../../services/expenseService'
+import {
+  formatCurrency,
+  formatDate,
+  getCategoryColor
+} from '../../utils/helpers'
 
 const notification = useNotificationStore()
 
@@ -406,14 +411,25 @@ const openCreateDialog = () => {
   dialog.value = true
 }
 
-const openEditDialog = (item) => {
+const openEditDialog = async (item) => {
+  console.log("ITEM PASSED TO EDIT DIALOG:", JSON.stringify(item));
   isEditMode.value = true
-  editedItem.value = { ...item }
+  const rawItem = item.raw || item
+  console.log("RAW ITEM:", JSON.stringify(rawItem));
+  let formattedDate = rawItem.expense_date
+  if (formattedDate && formattedDate.length >= 10) {
+    formattedDate = formattedDate.substring(0, 10)
+  }
+  editedItem.value = { ...rawItem, expense_date: formattedDate }
   dialog.value = true
+  await nextTick()
+  if (form.value) {
+    await form.value.validate()
+  }
 }
 
 const openDeleteConfirm = (item) => {
-  editedItem.value = { ...item }
+  editedItem.value = { ...item.raw || item }
   deleteDialog.value = true
 }
 
@@ -482,34 +498,7 @@ const handleDeleteConfirm = async () => {
   }
 }
 
-// Helper formatting & styling
-const getCategoryColor = (cat) => {
-  switch (cat) {
-    case 'utility': return 'warning'
-    case 'rent': return 'info'
-    case 'salary': return 'success'
-    case 'other': return 'purple'
-    default: return 'grey'
-  }
-}
 
-const formatCurrency = (val) => {
-  if (val === undefined || val === null) return 'Rp 0'
-  return new Intl.NumberFormat('id-ID', {
-    style: 'currency',
-    currency: 'IDR',
-    minimumFractionDigits: 0,
-  }).format(val)
-}
-
-const formatDate = (dateString) => {
-  if (!dateString) return '-'
-  return new Date(dateString).toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric',
-  })
-}
 </script>
 
 <style scoped>

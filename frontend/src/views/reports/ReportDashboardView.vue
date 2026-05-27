@@ -303,6 +303,11 @@
 import { ref, onMounted } from 'vue'
 import { useNotificationStore } from '../../stores/notification'
 import reportService from '../../services/reportService'
+import {
+  formatCurrency,
+  formatDate,
+  formatDateTime
+} from '../../utils/helpers'
 
 const notification = useNotificationStore()
 
@@ -369,35 +374,7 @@ const closeDetails = () => {
   selectedSale.value = null
 }
 
-// Formatters
-const formatCurrency = (val) => {
-  if (val === undefined || val === null) return 'Rp 0'
-  return new Intl.NumberFormat('id-ID', {
-    style: 'currency',
-    currency: 'IDR',
-    minimumFractionDigits: 0,
-  }).format(val)
-}
 
-const formatDate = (dateString) => {
-  if (!dateString) return '-'
-  return new Date(dateString).toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric',
-  })
-}
-
-const formatDateTime = (dateString) => {
-  if (!dateString) return '-'
-  return new Date(dateString).toLocaleString('en-US', {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-  })
-}
 
 // Print thermal receipt for single transaction
 const printReceipt = () => {

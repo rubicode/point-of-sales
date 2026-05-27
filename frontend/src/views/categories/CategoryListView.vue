@@ -187,6 +187,7 @@
 import { ref, watch } from 'vue'
 import { useNotificationStore } from '../../stores/notification'
 import categoryService from '../../services/categoryService'
+import { formatDateTime as formatDate } from '../../utils/helpers'
 
 const notification = useNotificationStore()
 
@@ -349,17 +350,7 @@ const handleDeleteConfirm = async () => {
   }
 }
 
-// Helper formatting
-const formatDate = (dateString) => {
-  if (!dateString) return '-'
-  return new Date(dateString).toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-  })
-}
+
 </script>
 
 <style scoped>

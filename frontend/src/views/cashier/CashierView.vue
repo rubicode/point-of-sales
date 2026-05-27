@@ -92,7 +92,7 @@
             <v-list-item
               v-for="item in cartItems"
               :key="item.product_id"
-              class="rounded-xl border-card mb-3 px-4 py-3 bg-surface"
+              class="rounded-xl border-card mb-3 px-4 py-3 bg-surface cart-item-row"
             >
               <div class="d-flex align-center w-100 flex-column flex-sm-row">
                 <!-- Item detail -->
@@ -200,7 +200,7 @@
             <!-- Grand Total -->
             <div class="d-flex justify-space-between align-center mb-6">
               <span class="text-h6 font-weight-bold text-grey-lighten-1">Grand Total</span>
-              <span class="text-h4 font-weight-black text-primary">{{ formatCurrency(grandTotal) }}</span>
+              <span class="text-h4 font-weight-black text-primary grand-total-text">{{ formatCurrency(grandTotal) }}</span>
             </div>
 
             <v-divider class="mb-6"></v-divider>
@@ -251,7 +251,7 @@
             <div class="d-flex justify-space-between align-center bg-surface pa-4 rounded-xl border-card mb-6">
               <span class="text-subtitle-1 text-grey-darken-1 font-weight-bold">Change Due</span>
               <span
-                class="text-h5 font-weight-black"
+                class="text-h5 font-weight-black change-due-text"
                 :class="changeDue >= 0 ? 'text-success' : 'text-error'"
               >
                 {{ formatCurrency(changeDue) }}
@@ -396,6 +396,11 @@ import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useNotificationStore } from '../../stores/notification'
 import productService from '../../services/productService'
 import saleService from '../../services/saleService'
+import {
+  formatCurrency,
+  formatReceiptCurrency,
+  formatDate
+} from '../../utils/helpers'
 
 const notification = useNotificationStore()
 
@@ -649,34 +654,7 @@ const printReceipt = () => {
   printWindow.document.close()
 }
 
-// Formatting helpers
-const formatCurrency = (val) => {
-  if (val === undefined || val === null) return 'Rp 0'
-  return new Intl.NumberFormat('id-ID', {
-    style: 'currency',
-    currency: 'IDR',
-    minimumFractionDigits: 0,
-  }).format(val)
-}
 
-const formatReceiptCurrency = (val) => {
-  if (val === undefined || val === null) return '0'
-  return new Intl.NumberFormat('id-ID', {
-    minimumFractionDigits: 0,
-  }).format(val)
-}
-
-const formatDate = (dateString) => {
-  if (!dateString) return '-'
-  return new Date(dateString).toLocaleString('en-US', {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
-  })
-}
 
 // Lifecycle Hooks
 onMounted(() => {

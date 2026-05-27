@@ -2,7 +2,7 @@ import axios from 'axios'
 import { useAuthStore } from '../stores/auth'
 
 const api = axios.create({
-  baseURL: 'http://127.0.0.1:8080',
+  baseURL: import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8080',
   headers: {
     'Content-Type': 'application/json',
   },

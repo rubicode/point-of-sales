@@ -1,0 +1,22 @@
+{
+  "cookies": [],
+  "origins": [
+    {
+      "origin": "http://localhost:5173",
+      "localStorage": [
+        {
+          "name": "token",
+          "value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI0ODZkNzdkYi05NjA4LTRiMDAtYTA2My1hMjQ5MWJjNmI1ZjAiLCJzdG9yZV9pZCI6ImM0NGE2MDIyLWRjOTEtNDY5NC04OWU2LTUzODJkODZmZmM5MyIsInJvbGUiOiJhZG1pbiIsImV4cCI6MTc3OTk3NTgzN30.a0N4Czn1Xnv7_w8bLRQV5hsAtMzJHA8jSF0T05NH5-U"
+        },
+        {
+          "name": "refresh_token",
+          "value": "rt_ff3ef1f783fc4deb81ae028b2b38d74a"
+        },
+        {
+          "name": "user",
+          "value": "{\"id\":\"486d77db-9608-4b00-a063-a2491bc6b5f0\",\"store_id\":\"c44a6022-dc91-4694-89e6-5382d86ffc93\",\"name\":\"E2E Admin\",\"email\":\"tester_1779889436705@pos.com\",\"role\":\"admin\"}"
+        }
+      ]
+    }
+  ]
+}
