@@ -57,4 +57,50 @@ test.describe('Authentication and Registration Flow', () => {
     await expect(toast).toBeVisible({ timeout: 8000 });
     await expect(toast).toContainText('Authentication failed');
   });
+
+  test('should register, access dashboard, logout, and be blocked from accessing dashboard', async ({ page }) => {
+    await page.goto('/auth/register');
+    await page.waitForLoadState('networkidle');
+
+    const uniqueEmail = `logout_tester_${Date.now()}@pos.com`;
+
+    const storeNameField = page.getByPlaceholder('e.g. Fresh Mart Grocery');
+    await storeNameField.click();
+    await storeNameField.pressSequentially('Logout Test Grocery', { delay: 20 });
+    await storeNameField.press('Tab');
+
+    const nameField = page.getByPlaceholder('Enter your name');
+    await nameField.click();
+    await nameField.pressSequentially('Logout Tester', { delay: 20 });
+    await nameField.press('Tab');
+
+    const emailField = page.getByPlaceholder('Enter your email');
+    await emailField.click();
+    await emailField.pressSequentially(uniqueEmail, { delay: 20 });
+    await emailField.press('Tab');
+
+    const passwordField = page.getByPlaceholder('Enter a secure password');
+    await passwordField.click();
+    await passwordField.pressSequentially('password123', { delay: 20 });
+    await passwordField.press('Tab');
+
+    const submitBtn = page.getByRole('button', { name: 'Create Store & Account' });
+    await expect(submitBtn).toBeEnabled();
+    await submitBtn.click();
+
+    // Verify dashboard access
+    await expect(page).toHaveURL('/', { timeout: 15000 });
+
+    // Perform logout
+    const logoutBtn = page.getByRole('button', { name: 'Logout' });
+    await expect(logoutBtn).toBeVisible();
+    await logoutBtn.click();
+
+    // Verify redirected back to login page
+    await expect(page).toHaveURL('/auth/login', { timeout: 10000 });
+
+    // Try navigating back to dashboard, should redirect to login
+    await page.goto('/');
+    await expect(page).toHaveURL('/auth/login', { timeout: 10000 });
+  });
 });

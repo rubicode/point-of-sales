@@ -16,4 +16,5 @@ pub fn router() -> Router<PgPool> {
         .route("/api/auth/login", post(handlers::login_handler))
         .route("/api/auth/refresh", post(handlers::refresh_handler))
         .route("/api/auth/profile", get(handlers::profile_handler))
+        .route("/api/auth/logout", post(handlers::logout_handler))
 }

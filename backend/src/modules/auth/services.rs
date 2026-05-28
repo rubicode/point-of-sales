@@ -19,6 +19,7 @@ impl AuthService {
     pub async fn register(
         pool: &PgPool,
         config: &Config,
+        redis: &crate::common::redis::RedisSessionManager,
         req: RegisterRequest,
     ) -> Result<AuthResponse, AppError> {
         // Check if user already exists
@@ -62,6 +63,15 @@ impl AuthService {
         let expires_at = Utc::now() + Duration::days(7);
         AuthRepository::save_refresh_token(pool, user_id, &refresh_token, expires_at).await?;
 
+        // Save session in Redis
+        let claims = Claims {
+            sub: user_id,
+            store_id,
+            role: "admin".to_string(),
+            exp: (Utc::now() + Duration::hours(24)).timestamp(),
+        };
+        redis.set_session(user_id, &claims, 86400).await?;
+
         Ok(AuthResponse {
             access_token,
             refresh_token,
@@ -78,6 +88,7 @@ impl AuthService {
     pub async fn login(
         pool: &PgPool,
         config: &Config,
+        redis: &crate::common::redis::RedisSessionManager,
         req: LoginRequest,
     ) -> Result<AuthResponse, AppError> {
         let user = AuthRepository::get_user_by_email(pool, &req.email).await?
@@ -103,6 +114,15 @@ impl AuthService {
         let expires_at = Utc::now() + Duration::days(7);
         AuthRepository::save_refresh_token(pool, user.id, &refresh_token, expires_at).await?;
 
+        // Save session in Redis
+        let claims = Claims {
+            sub: user.id,
+            store_id: user.store_id,
+            role: user.role.clone(),
+            exp: (Utc::now() + Duration::hours(24)).timestamp(),
+        };
+        redis.set_session(user.id, &claims, 86400).await?;
+
         Ok(AuthResponse {
             access_token,
             refresh_token,
@@ -119,6 +139,7 @@ impl AuthService {
     pub async fn refresh(
         pool: &PgPool,
         config: &Config,
+        redis: &crate::common::redis::RedisSessionManager,
         req: RefreshRequest,
     ) -> Result<AuthResponse, AppError> {
         let rt = AuthRepository::get_refresh_token(pool, &req.refresh_token).await?
@@ -145,6 +166,15 @@ impl AuthService {
         // Save new refresh token
         let expires_at = Utc::now() + Duration::days(7);
         AuthRepository::save_refresh_token(pool, user.id, &refresh_token, expires_at).await?;
+
+        // Save session in Redis
+        let claims = Claims {
+            sub: user.id,
+            store_id: user.store_id,
+            role: user.role.clone(),
+            exp: (Utc::now() + Duration::hours(24)).timestamp(),
+        };
+        redis.set_session(user.id, &claims, 86400).await?;
 
         Ok(AuthResponse {
             access_token,

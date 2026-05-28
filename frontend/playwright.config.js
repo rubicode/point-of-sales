@@ -12,7 +12,7 @@ export default defineConfig({
   workers: 1,          // Single worker avoids database write conflicts during E2E mutations
   reporter: [['html', { open: 'never' }], ['list']],
   use: {
-    baseURL: 'http://localhost:5173',
+    baseURL: process.env.BASE_URL || 'http://localhost:5173',
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
     actionTimeout: 10000, // Default per-action timeout
@@ -33,7 +33,7 @@ export default defineConfig({
     },
   ],
   // Auto-start dev server if not already running
-  webServer: {
+  webServer: process.env.BASE_URL ? undefined : {
     command: 'npm run dev -- --port 5173',
     url: 'http://localhost:5173',
     reuseExistingServer: true, // Reuse if already running (e.g. via npm run dev)

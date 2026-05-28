@@ -2,7 +2,7 @@ import { defineStore } from 'pinia'
 import axios from 'axios'
 import { useNotificationStore } from './notification'
 
-const apiBaseUrl = import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8080'
+const apiBaseUrl = import.meta.env.VITE_API_BASE_URL === '/' ? '' : (import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8080')
 
 export const useAuthStore = defineStore('auth', {
   state: () => ({
@@ -80,9 +80,16 @@ export const useAuthStore = defineStore('auth', {
         this.loading = false
       }
     },
-    logout() {
-      this.clearAuth()
-      useNotificationStore().showInfo('You have logged out successfully.')
+    async logout() {
+      try {
+        const { default: api } = await import('../services/api')
+        await api.post('/api/auth/logout')
+      } catch (error) {
+        console.error('Failed to notify backend of logout:', error)
+      } finally {
+        this.clearAuth()
+        useNotificationStore().showInfo('You have logged out successfully.')
+      }
     },
     async refreshAccessToken() {
       if (!this.refreshToken) return false

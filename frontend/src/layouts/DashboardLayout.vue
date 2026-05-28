@@ -133,8 +133,8 @@ const toggleTheme = () => {
   theme.global.name.value = theme.global.name.value === 'customDarkTheme' ? 'customLightTheme' : 'customDarkTheme'
 }
 
-const handleLogout = () => {
-  authStore.logout()
+const handleLogout = async () => {
+  await authStore.logout()
   router.push({ name: 'login' })
 }
 </script>

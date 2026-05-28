@@ -44,6 +44,11 @@ where
             .get::<Config>()
             .ok_or_else(|| AppError::Internal(anyhow::anyhow!("Application config not found in request extensions")))?;
 
+        let redis_manager = parts
+            .extensions
+            .get::<crate::common::redis::RedisSessionManager>()
+            .ok_or_else(|| AppError::Internal(anyhow::anyhow!("Redis Session Manager not found in request extensions")))?;
+
         let token_data = decode::<Claims>(
             token,
             &DecodingKey::from_secret(config.jwt_secret.as_bytes()),
@@ -56,6 +61,12 @@ where
             };
             AppError::Unauthorized(msg)
         })?;
+
+        // Verify session in Redis
+        let session_active = redis_manager.get_session(token_data.claims.sub).await?;
+        if session_active.is_none() {
+            return Err(AppError::Unauthorized("Session expired or logged out".to_string()));
+        }
 
         Ok(token_data.claims)
     }

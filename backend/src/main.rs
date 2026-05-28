@@ -50,11 +50,17 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .allow_methods(Any)
         .allow_headers(Any);
 
+    // Connect to Redis
+    info!("Connecting to Redis session store at {}...", config.redis_url);
+    let redis_manager = crate::common::redis::RedisSessionManager::new(&config.redis_url)
+        .map_err(|e| anyhow::anyhow!("Failed to connect to Redis: {}", e))?;
+
     // 6. Build application router
     let app = Router::new()
         .merge(modules::router())
         .layer(cors)
         .layer(Extension(config.clone()))
+        .layer(Extension(redis_manager))
         .with_state(pool);
 
     // 7. Bind TCP listener and serve
