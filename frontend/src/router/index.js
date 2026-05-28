@@ -61,6 +61,11 @@ const routes = [
         component: () => import('../views/expenses/ExpenseListView.vue')
       },
       {
+        path: 'purchases',
+        name: 'purchases',
+        component: () => import('../views/purchases/PurchaseListView.vue')
+      },
+      {
         path: 'reports',
         name: 'reports',
         component: () => import('../views/reports/ReportDashboardView.vue')

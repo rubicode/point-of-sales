@@ -6,15 +6,15 @@
       "localStorage": [
         {
           "name": "token",
-          "value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI4NTU3NWJiYy1kMTZlLTRmYjEtOWIzMi1iZTczNTc5MzNhM2MiLCJzdG9yZV9pZCI6ImFmZGJmNTViLTlmZGMtNDgwOS1iYjZkLTQwMTRlYTgyOWIzYyIsInJvbGUiOiJhZG1pbiIsImV4cCI6MTc3OTk3NjA1NH0.97M00AYVxT0S0pogRTJpVJpzEjY-xhQ8G1SB8Yk1J8c"
+          "value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI5ODYyMTdiZS1kMTJiLTQzYzQtYjQyMC1kMDg5NzQwZTk0MjgiLCJzdG9yZV9pZCI6ImYwZGM4OWQyLTEyMWEtNGJiNy1hZmZhLTVhZDE1Yzk2NzcxMyIsInJvbGUiOiJhZG1pbiIsImV4cCI6MTc4MDA2MTU5N30.BqZ2Fa_Ar_m8rb0fZFlKqjukOkd6rFx_OczmYHt2TqI"
         },
         {
           "name": "refresh_token",
-          "value": "rt_dea6a37c1c8d43cf93991fd43e8527d2"
+          "value": "rt_fa65415652cc4fe4b07bba5520b01104"
         },
         {
           "name": "user",
-          "value": "{\"id\":\"85575bbc-d16e-4fb1-9b32-be7357933a3c\",\"store_id\":\"afdbf55b-9fdc-4809-bb6d-4014ea829b3c\",\"name\":\"E2E Admin\",\"email\":\"tester_1779889654250@pos.com\",\"role\":\"admin\"}"
+          "value": "{\"id\":\"986217be-d12b-43c4-b420-d089740e9428\",\"store_id\":\"f0dc89d2-121a-4bb7-affa-5ad15c967713\",\"name\":\"E2E Admin\",\"email\":\"tester_1779975195021@pos.com\",\"role\":\"admin\"}"
         }
       ]
     }

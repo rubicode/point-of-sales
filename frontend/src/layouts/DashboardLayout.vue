@@ -125,6 +125,7 @@ const menuItems = [
   { title: 'Inventory', icon: 'mdi-package-variant-closed', to: '/inventory' },
   { title: 'Cashier System', icon: 'mdi-calculator', to: '/cashier' },
   { title: 'Expenses', icon: 'mdi-cash-register', to: '/expenses' },
+  { title: 'Purchase Orders', icon: 'mdi-cart-arrow-down', to: '/purchases' },
   { title: 'Reports', icon: 'mdi-chart-line', to: '/reports' },
 ]
 

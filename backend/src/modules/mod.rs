@@ -9,6 +9,7 @@ pub mod inventory;
 pub mod sales;
 pub mod expenses;
 pub mod reports;
+pub mod purchases;
 
 pub fn router() -> Router<PgPool> {
     Router::new()
@@ -20,4 +21,5 @@ pub fn router() -> Router<PgPool> {
         .merge(sales::router())
         .merge(expenses::router())
         .merge(reports::router())
+        .merge(purchases::router())
 }
