@@ -2,19 +2,19 @@
   "cookies": [],
   "origins": [
     {
-      "origin": "http://localhost",
+      "origin": "http://localhost:5173",
       "localStorage": [
         {
           "name": "token",
-          "value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI1ZTM2MWE4MC01NzE5LTQ1YmYtYmIxNi1hZmI4MjZjMmViNjIiLCJzdG9yZV9pZCI6ImViNjA0Yjg0LTMwZDktNGY5Ni1hZjdkLWI5YWRmODVjOWJmMiIsInJvbGUiOiJhZG1pbiIsImV4cCI6MTc4MDA2MzMzN30.MPp8ucpJDn5YW3fCyzAZRsmWjtPVipha36_egDI6fVk"
+          "value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI1MGZjY2NhMy04NjQ5LTRkNWYtYmFlZS05YzFiMWFlYzkwMzAiLCJzdG9yZV9pZCI6IjY0YzNhZjNmLTNlZjctNDRkOC05YmVhLWUzNjMwYmE2ODQ5MyIsInJvbGUiOiJhZG1pbiIsImV4cCI6MTc4MDE0OTQwM30.ULPPq2johY5fW-jfD8ORL3gz3JvZVSnK3Liy9emprOI"
         },
         {
           "name": "refresh_token",
-          "value": "rt_ead8531137d847a1af457b6363c1b998"
+          "value": "rt_f6fee3e2c5a44c7cb76c0a6f86f0ec08"
         },
         {
           "name": "user",
-          "value": "{\"id\":\"5e361a80-5719-45bf-bb16-afb826c2eb62\",\"store_id\":\"eb604b84-30d9-4f96-af7d-b9adf85c9bf2\",\"name\":\"E2E Admin\",\"email\":\"tester_1779976934854@pos.com\",\"role\":\"admin\"}"
+          "value": "{\"id\":\"50fccca3-8649-4d5f-baee-9c1b1aec9030\",\"store_id\":\"64c3af3f-3ef7-44d8-9bea-e3630ba68493\",\"name\":\"E2E Admin\",\"email\":\"tester_1780063000835@pos.com\",\"role\":\"admin\"}"
         }
       ]
     }
