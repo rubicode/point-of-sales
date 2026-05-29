@@ -32,7 +32,12 @@ Ensure your local PostgreSQL instance is running, and create a database named `p
 createdb -h localhost -U postgres pos
 ```
 
-### 3. Run Backend (Axum Monolith)
+### 3. Run Redis on Local
+```bash
+~/redis/src/redis-server
+```
+
+### 4. Run Backend (Axum Monolith)
 Navigate to the `backend` directory, create a `.env` file, and start the development server:
 ```bash
 cd backend
@@ -41,7 +46,7 @@ cargo run
 ```
 *Note: The backend will automatically run migrations against your database on startup.*
 
-### 4. Run Frontend (Vite App)
+### 5. Run Frontend (Vite App)
 Navigate to the `frontend` directory, install the dependencies, and start the Vite dev server:
 ```bash
 cd frontend
@@ -50,7 +55,7 @@ npm run dev
 ```
 The frontend application will be running at `http://localhost:5173`.
 
-### 5. Running E2E Tests Locally
+### 6. Running E2E Tests Locally
 With both backend (`8080`) and frontend (`5173`) running on the host:
 ```bash
 cd frontend
